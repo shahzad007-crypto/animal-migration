@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Migration - Interactive Worksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --ielts-blue: #004f9f;
+            --ielts-red: #e31b23;
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+        }
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .section-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background-color: var(--oman-maroon);
+            color: white;
+            padding: 1rem 1.5rem;
+        }
+        .instruction-box {
+            background-color: #fefce8;
+            border-left: 4px solid var(--oman-gold);
+            padding: 0.75rem 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        input[type="text"] {
+            border-bottom: 2px solid #d1d5db;
+            transition: border-color 0.2s;
+            outline: none;
+            padding: 2px 5px;
+            background: transparent;
+        }
+        input[type="text"]:focus {
+            border-color: var(--oman-maroon);
+        }
+        .mcq-label {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 0.5rem;
+        }
+        .mcq-label:hover {
+            background-color: #f9fafb;
+        }
+        .mcq-label input {
+            margin-right: 10px;
+        }
+        .correct-bg { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .incorrect-bg { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        #results-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Topic: Animal Migration</h1>
+            <p class="text-lg text-gray-600 italic">University Science Podcast</p>
+            <div class="h-1 w-24 bg-maroon mx-auto mt-4" style="background-color: var(--oman-maroon);"></div>
+        </header>
+
+        <form id="worksheet-form">
+            
+            <!-- SECTION 1 -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="text-xl font-bold">🔹 SECTION 1 (Questions 1–10)</h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-2">Questions 1–5</h3>
+                    <div class="instruction-box">
+                        Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.
+                    </div>
+                    <div class="space-y-4">
+                        <p>1. The podcast is recorded in the student <input type="text" name="q1" class="w-40" data-answer="center">.</p>
+                        <p>2. The recording location is in <input type="text" name="q2" class="w-40" data-answer="Muscat">.</p>
+                        <p>3. Emma’s area of research is animal <input type="text" name="q3" class="w-40" data-answer="behavior">.</p>
+                        <p>4. The main topic of today’s episode is animal <input type="text" name="q4" class="w-40" data-answer="migration">.</p>
+                        <p>5. Migration usually happens at certain times of the <input type="text" name="q5" class="w-40" data-answer="year">.</p>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-8 mb-2">Questions 6–10</h3>
+                    <div class="instruction-box">
+                        Choose the correct letter A, B, or C.
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-semibold mb-2">6. Migration is best described as</p>
+                            <label class="mcq-label"><input type="radio" name="q6" value="A"> A. random movement</label>
+                            <label class="mcq-label"><input type="radio" name="q6" value="B"> B. short local movement</label>
+                            <label class="mcq-label"><input type="radio" name="q6" value="C" data-correct> C. regular long-distance movement</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">7. Animals migrate mainly to</p>
+                            <label class="mcq-label"><input type="radio" name="q7" value="A"> A. escape predators</label>
+                            <label class="mcq-label"><input type="radio" name="q7" value="B" data-correct> B. find food and suitable conditions</label>
+                            <label class="mcq-label"><input type="radio" name="q7" value="C"> C. explore new areas</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">8. Local movement means animals</p>
+                            <label class="mcq-label"><input type="radio" name="q8" value="A"> A. travel overseas</label>
+                            <label class="mcq-label"><input type="radio" name="q8" value="B" data-correct> B. move within a small area</label>
+                            <label class="mcq-label"><input type="radio" name="q8" value="C"> C. move once in their lifetime</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">9. Migration distances can reach</p>
+                            <label class="mcq-label"><input type="radio" name="q9" value="A"> A. five kilometres</label>
+                            <label class="mcq-label"><input type="radio" name="q9" value="B"> B. hundreds of metres</label>
+                            <label class="mcq-label"><input type="radio" name="q9" value="C" data-correct> C. thousands of kilometres</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">10. James is surprised because</p>
+                            <label class="mcq-label"><input type="radio" name="q10" value="A"> A. animals migrate alone</label>
+                            <label class="mcq-label"><input type="radio" name="q10" value="B" data-correct> B. animals travel very far</label>
+                            <label class="mcq-label"><input type="radio" name="q10" value="C"> C. animals migrate quickly</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="text-xl font-bold">🔹 SECTION 2 (Questions 11–20)</h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-2">Questions 11–15</h3>
+                    <div class="instruction-box">
+                        Complete the sentences. Write NO MORE THAN TWO WORDS.
+                    </div>
+                    <div class="space-y-4">
+                        <p>11. Swallows migrate from northern Europe to <input type="text" name="q11" class="w-40" data-answer="Africa">.</p>
+                        <p>12. The journey of swallows takes several <input type="text" name="q12" class="w-40" data-answer="weeks">.</p>
+                        <p>13. Animals use the sun, stars, and the Earth’s <input type="text" name="q13" class="w-40" data-answer="magnetic"> field to navigate.</p>
+                        <p>14. Scientists still do not have all the <input type="text" name="q14" class="w-40" data-answer="answers"> about migration.</p>
+                        <p>15. Many people think only <input type="text" name="q15" class="w-40" data-answer="birds"> migrate.</p>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-8 mb-2">Questions 16–20</h3>
+                    <div class="instruction-box">
+                        Choose FIVE answers from the list below. Which animals are mentioned as migratory?
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-4">
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="A" data-correct> A. Swallows</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="B"> B. Dogs</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="C" data-correct> C. Whales</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="D"> D. Elephants</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="E" data-correct> E. Salmon</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="F" data-correct> F. Monarch butterflies</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="G" data-correct> G. Frogs</label>
+                        <label class="mcq-label"><input type="checkbox" name="q16-20" value="H"> H. Cats</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="text-xl font-bold">🔹 SECTION 3 (Questions 21–30)</h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-2">Questions 21–25</h3>
+                    <div class="instruction-box">
+                        Complete the notes below. Write NO MORE THAN TWO WORDS.
+                    </div>
+                    <div class="space-y-4">
+                        <p>21. Migration involves many <input type="text" name="q21" class="w-40" data-answer="risks"> for animals.</p>
+                        <p>22. Natural dangers include storms and <input type="text" name="q22" class="w-40" data-answer="predators">.</p>
+                        <p>23. Human activities make migration <input type="text" name="q23" class="w-40" data-answer="harder"> today.</p>
+                        <p>24. Physical barriers include roads, fences, and tall <input type="text" name="q24" class="w-40" data-answer="buildings">.</p>
+                        <p>25. Pollution is one <input type="text" name="q25" class="w-40" data-answer="factor"> affecting migration.</p>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-8 mb-2">Questions 26–30</h3>
+                    <div class="instruction-box">
+                        Choose the correct letter A, B, or C.
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-semibold mb-2">26. Climate change mainly affects migration by changing</p>
+                            <label class="mcq-label"><input type="radio" name="q26" value="A"> A. animal size</label>
+                            <label class="mcq-label"><input type="radio" name="q26" value="B"> B. migration routes</label>
+                            <label class="mcq-label"><input type="radio" name="q26" value="C" data-correct> C. migration timing</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">27. Spring may arrive</p>
+                            <label class="mcq-label"><input type="radio" name="q27" value="A"> A. later than usual</label>
+                            <label class="mcq-label"><input type="radio" name="q27" value="B" data-correct> B. earlier than usual</label>
+                            <label class="mcq-label"><input type="radio" name="q27" value="C"> C. at the same time</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">28. Animals may migrate</p>
+                            <label class="mcq-label"><input type="radio" name="q28" value="A" data-correct> A. too early or too late</label>
+                            <label class="mcq-label"><input type="radio" name="q28" value="B"> B. only in winter</label>
+                            <label class="mcq-label"><input type="radio" name="q28" value="C"> C. at night only</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">29. If animals arrive late, their food may</p>
+                            <label class="mcq-label"><input type="radio" name="q29" value="A"> A. increase</label>
+                            <label class="mcq-label"><input type="radio" name="q29" value="B" data-correct> B. disappear</label>
+                            <label class="mcq-label"><input type="radio" name="q29" value="C"> C. improve</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">30. This situation mainly affects animal</p>
+                            <label class="mcq-label"><input type="radio" name="q30" value="A"> A. speed</label>
+                            <label class="mcq-label"><input type="radio" name="q30" value="B"> B. intelligence</label>
+                            <label class="mcq-label"><input type="radio" name="q30" value="C" data-correct> C. survival</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="text-xl font-bold">🔹 SECTION 4 (Questions 31–40)</h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg mb-2">Questions 31–35</h3>
+                    <div class="instruction-box">
+                        Complete the sentences. Write NO MORE THAN TWO WORDS.
+                    </div>
+                    <div class="space-y-4">
+                        <p>31. Protecting natural <input type="text" name="q31" class="w-40" data-answer="habitats"> helps migrating animals.</p>
+                        <p>32. Forests and <input type="text" name="q32" class="w-40" data-answer="wetlands"> are important habitats.</p>
+                        <p>33. Conservation charities help protect <input type="text" name="q33" class="w-40" data-answer="endangered"> species.</p>
+                        <p>34. Keeping rivers <input type="text" name="q34" class="w-40" data-answer="clean"> can support migration.</p>
+                        <p>35. Migration helps us understand how <input type="text" name="q35" class="w-40" data-answer="nature"> is connected.</p>
+                    </div>
+
+                    <h3 class="font-bold text-lg mt-8 mb-2">Questions 36–40</h3>
+                    <div class="instruction-box">
+                        Choose the correct letter A, B, or C.
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-semibold mb-2">36. Emma believes it is</p>
+                            <label class="mcq-label"><input type="radio" name="q36" value="A"> A. too late to help</label>
+                            <label class="mcq-label"><input type="radio" name="q36" value="B" data-correct> B. possible to help</label>
+                            <label class="mcq-label"><input type="radio" name="q36" value="C"> C. unnecessary to help</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">37. Small actions can</p>
+                            <label class="mcq-label"><input type="radio" name="q37" value="A"> A. make no difference</label>
+                            <label class="mcq-label"><input type="radio" name="q37" value="B"> B. harm animals</label>
+                            <label class="mcq-label"><input type="radio" name="q37" value="C" data-correct> C. make a difference</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">38. This topic is important for students because</p>
+                            <label class="mcq-label"><input type="radio" name="q38" value="A" data-correct> A. it appears in exams</label>
+                            <label class="mcq-label"><input type="radio" name="q38" value="B"> B. it is part of biology only</label>
+                            <label class="mcq-label"><input type="radio" name="q38" value="C"> C. it is difficult to understand</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">39. Migration is commonly found in</p>
+                            <label class="mcq-label"><input type="radio" name="q39" value="A"> A. history exams</label>
+                            <label class="mcq-label"><input type="radio" name="q39" value="B" data-correct> B. English exams</label>
+                            <label class="mcq-label"><input type="radio" name="q39" value="C"> C. maths exams</label>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-2">40. James thanks Emma for her</p>
+                            <label class="mcq-label"><input type="radio" name="q40" value="A"> A. research</label>
+                            <label class="mcq-label"><input type="radio" name="q40" value="B"> B. advice</label>
+                            <label class="mcq-label"><input type="radio" name="q40" value="C" data-correct> C. time</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center py-10">
+                <button type="button" id="submit-btn" class="bg-blue-800 text-white px-12 py-4 rounded-lg font-bold text-xl hover:bg-blue-900 transition shadow-lg" style="background-color: var(--oman-maroon);">
+                    Submit Worksheet
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal">
+        <div class="bg-white p-8 rounded-xl max-w-md w-full text-center">
+            <h2 class="text-2xl font-bold mb-4">Assessment Result</h2>
+            <p class="text-lg mb-2">Score: <span id="score-val" class="font-bold text-blue-800">0</span> / 40</p>
+            <p class="text-xl mb-6">Estimated Band: <span id="band-val" class="font-bold text-red-600">0.0</span></p>
+            <button onclick="closeModal()" class="bg-gray-200 px-6 py-2 rounded-lg font-semibold">Close & Review</button>
+        </div>
+    </div>
+
+    <script>
+        function calculateBand(score) {
+            if (score >= 39) return "9.0";
+            if (score >= 37) return "8.5";
+            if (score >= 35) return "8.0";
+            if (score >= 32) return "7.5";
+            if (score >= 30) return "7.0";
+            if (score >= 26) return "6.5";
+            if (score >= 23) return "6.0";
+            if (score >= 19) return "5.5";
+            if (score >= 15) return "5.0";
+            if (score >= 12) return "4.5";
+            return "4.0";
+        }
+
+        const submitBtn = document.getElementById('submit-btn');
+        const modal = document.getElementById('results-modal');
+
+        submitBtn.onclick = () => {
+            let score = 0;
+            const form = document.getElementById('worksheet-form');
+            const inputs = form.querySelectorAll('input[type="text"]');
+            const radios = form.querySelectorAll('input[type="radio"]');
+            const checkboxes = form.querySelectorAll('input[type="checkbox"][name="q16-20"]');
+
+            // Text inputs
+            inputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase();
+                const correctVal = input.dataset.answer.toLowerCase();
+                if (userVal === correctVal) {
+                    score++;
+                    input.classList.add('text-green-600', 'font-bold');
+                } else {
+                    input.classList.add('text-red-600', 'font-bold');
+                    const span = document.createElement('span');
+                    span.className = 'text-green-600 text-xs ml-1 block';
+                    span.innerText = `[${correctVal}]`;
+                    input.after(span);
+                }
+                input.disabled = true;
+            });
+
+            // Radio inputs
+            radios.forEach(radio => {
+                const label = radio.parentElement;
+                if (radio.checked) {
+                    if (radio.hasAttribute('data-correct')) {
+                        score++;
+                        label.classList.add('correct-bg');
+                    } else {
+                        label.classList.add('incorrect-bg');
+                    }
+                } else if (radio.hasAttribute('data-correct')) {
+                    label.classList.add('correct-bg');
+                    label.style.border = "2px dashed green";
+                }
+                radio.disabled = true;
+            });
+
+            // Checkbox 16-20 (IELTS Pick 5)
+            checkboxes.forEach(cb => {
+                const label = cb.parentElement;
+                if (cb.checked) {
+                    if (cb.hasAttribute('data-correct')) {
+                        score++;
+                        label.classList.add('correct-bg');
+                    } else {
+                        label.classList.add('incorrect-bg');
+                    }
+                } else if (cb.hasAttribute('data-correct')) {
+                    label.classList.add('correct-bg', 'opacity-50');
+                }
+                cb.disabled = true;
+            });
+
+            // Show Result
+            document.getElementById('score-val').innerText = score;
+            document.getElementById('band-val').innerText = calculateBand(score);
+            modal.style.display = 'flex';
+            submitBtn.style.display = 'none';
+        };
+
+        function closeModal() {
+            modal.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
